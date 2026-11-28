@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="id" lang="id">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pesan Antar Jemput - LaundryKita</title>
+<link rel="stylesheet" type="text/css" href="css/style.css" />
+</head>
+<body class="guard-customer">
+<div class="custtop"><a class="brand" href="index.xhtml"><span class="logo">💧</span><span>LaundryKita<small>Layanan Antar Jemput</small></span></a><a class="btn ghost" href="index.xhtml">← Halaman Utama</a></div>
+<div class="page wide">
+  <span class="eyebrow">ANTAR JEMPUT</span>
+  <h1>Pesan Antar Jemput Laundry</h1>
+  <p class="muted" id="sapa" style="margin-bottom:26px;">Isi data penjemputan.</p>
+  <p id="flash" class="flash" style="display:none;"></p>
+  <form method="post" action="antar_jemput_simpan.php">
+  <input type="hidden" name="csrf" value="" />
+  <input type="hidden" id="lat" name="lat" value="" />
+  <input type="hidden" id="lng" name="lng" value="" />
+  <div class="cols">
+    <div class="panel">
+      <div class="ph"><div class="hc-ic">🛍️</div><div><h3>Data Penjemputan</h3><small>Pastikan data yang dimasukkan benar.</small></div></div>
+      <div class="field"><label for="nama">Nama lengkap</label><input type="text" id="nama" disabled="disabled" /></div>
+      <div class="two">
+        <div class="field"><label for="jenis">Jenis antar jemput</label>
+          <select id="jenis" name="jenis"><option value="Jemput dan Antar">Jemput dan Antar</option><option value="Jemput Saja">Jemput Saja</option><option value="Antar Saja">Antar Saja</option></select></div>
+        <div class="field"><label for="service_id">Pilihan layanan</label><select id="service_id" name="service_id"></select></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="jumlah">Perkiraan berat / jumlah</label><input type="text" id="jumlah" name="jumlah" value="1" /></div>
+        <div class="infobox"><b>Biaya layanan</b><br />Biaya antar jemput Rp 10.000. Area layanan mengikuti jangkauan outlet.</div>
+      </div>
+      <div class="field"><label for="alamat">Alamat lengkap</label><textarea id="alamat" name="alamat" rows="4"></textarea></div>
+      <div class="two">
+        <div class="field"><label for="telepon">Nomor HP</label><input type="text" id="telepon" name="telepon" /></div>
+        <div class="field"><label for="email">Email</label><input type="text" id="email" name="email" /></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="tanggal">Tanggal jemput</label><input type="date" id="tanggal" name="tanggal" /></div>
+        <div class="field"><label for="jam">Jam jemput</label><input type="time" id="jam" name="jam" min="08:00" max="20:00" /><span class="hint">Jam layanan 08.00–20.00</span></div>
+      </div>
+      <div class="field"><label for="catatan">Catatan untuk kurir</label><input type="text" id="catatan" name="catatan" placeholder="Contoh: rumah pagar kuning" /></div>
+      <button type="submit" class="btn gold block lg">Konfirmasi Penjemputan</button>
+    </div>
+    <div class="panel">
+      <div class="ph"><div class="hc-ic">📍</div><div><h3>Lokasi Google Maps</h3><small>Tentukan titik penjemputan Anda.</small></div></div>
+      <div class="field"><label for="cari">Alamat atau koordinat</label><input type="text" id="cari" placeholder="Cari lokasi atau masukkan koordinat" onchange="cariAlamat();" /></div>
+      <button type="button" class="btn ghost block" onclick="lokasiSaya();">📍 Gunakan Lokasi Saya</button>
+      <span id="geo-msg" class="hint"></span>
+      <iframe id="peta" class="map" src="about:blank" title="Peta lokasi penjemputan"></iframe>
+    </div>
+  </div>
+  </form>
+</div>
+<script type="text/javascript" src="js/app.js"></script>
+<script type="text/javascript" src="js/antar_jemput.js"></script>
+</body>
+</html>

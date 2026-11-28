@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="id" lang="id">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Daftar - LaundryKita</title>
+<link rel="stylesheet" type="text/css" href="css/style.css" />
+</head>
+<body class="guard-guest">
+<div class="authbg"><div class="authcard">
+  <a class="brand" href="index.xhtml"><span class="logo">💧</span><span>LaundryKita<small>Registrasi Pelanggan</small></span></a>
+  <span class="eyebrow">AKUN BARU</span>
+  <h1>Daftar Pelanggan</h1>
+  <p class="sub">Buat akun untuk mengakses layanan LaundryKita.</p>
+  <p id="flash" class="flash" style="display:none;"></p>
+  <form id="form-daftar" method="post" action="register_proses.php" onsubmit="return cekDaftar();">
+    <input type="hidden" name="csrf" value="" />
+    <div class="field"><label for="nama">Nama lengkap</label><input type="text" id="nama" name="nama" placeholder="Nama Anda" /></div>
+    <div class="field"><label for="email">Email</label><input type="text" id="email" name="email" placeholder="nama@email.com" onkeyup="cekEmail();" autocomplete="off" /><span id="email-msg" class="hint"></span></div>
+    <div class="field"><label for="telepon">Nomor telepon</label><input type="text" id="telepon" name="telepon" placeholder="08xxxxxxxxxx" /></div>
+    <div class="two">
+      <div class="field"><label for="password">Password</label><input type="password" id="password" name="password" placeholder="Minimal 6 karakter" /></div>
+      <div class="field"><label for="password2">Konfirmasi</label><input type="password" id="password2" name="password2" placeholder="Ulangi password" /></div>
+    </div>
+    <button type="submit" class="btn gold block lg">Buat Akun</button>
+  </form>
+  <p class="alt">Sudah punya akun? <a href="login.xhtml">Masuk</a></p>
+</div></div>
+<script type="text/javascript" src="js/app.js"></script>
+</body>
+</html>

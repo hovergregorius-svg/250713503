@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="id" lang="id">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Profil - LaundryKita</title>
+<link rel="stylesheet" type="text/css" href="css/style.css" />
+</head>
+<body class="guard-customer">
+<div class="custtop"><a class="brand" href="index.xhtml"><span class="logo">💧</span><span>LaundryKita<small>Profil Pelanggan</small></span></a><a class="btn ghost" href="index.xhtml">← Halaman Utama</a></div>
+<div class="page">
+  <div class="head"><div><span class="eyebrow">AKUN PELANGGAN</span><h1>Profil Saya</h1></div>
+  <a class="btn soft-red" href="logout.php">Log Out</a></div>
+  <p id="flash" class="flash" style="display:none;"></p>
+  <div class="panel">
+    <div class="who">
+      <img id="avatar" class="avatar" src="images/profil/.gitkeep" alt="Foto profil" style="display:none;" />
+      <div id="avatar-ph" class="avatar">?</div>
+      <div><b id="p-nama" style="font-size:19px;">...</b><br /><span class="muted" id="p-meta"></span></div>
+    </div>
+    <form method="post" action="profil_simpan.php" enctype="multipart/form-data">
+      <input type="hidden" name="csrf" value="" />
+      <div class="field"><label for="nama">Nama lengkap</label><input type="text" id="nama" name="nama" /></div>
+      <div class="field"><label for="email">Email</label><input type="text" id="email" name="email" onkeyup="cekEmail();" /><span id="email-msg" class="hint"></span></div>
+      <div class="field"><label for="telepon">Telepon</label><input type="text" id="telepon" name="telepon" /></div>
+      <div class="field"><label for="alamat">Alamat</label><textarea id="alamat" name="alamat" rows="4"></textarea></div>
+      <div class="field"><label for="foto">Foto profil (JPG/PNG/WebP, maks 2 MB)</label><input type="file" id="foto" name="foto" accept="image/jpeg,image/png,image/webp" /></div>
+      <div class="field"><label for="password">Password baru (kosongkan jika tidak diganti)</label><input type="password" id="password" name="password" /></div>
+      <button type="submit" class="btn navy">Simpan Perubahan</button>
+    </form>
+  </div>
+  <div class="panel" style="padding:0;overflow:hidden;">
+    <div style="padding:26px 28px 16px;"><h3>Riwayat Transaksi</h3><span class="muted">Aktivitas laundry dan antar jemput terbaru.</span></div>
+    <div class="scroll"><table><thead><tr><th>Kode</th><th>Jenis</th><th>Tanggal</th><th>Status</th><th>Total</th></tr></thead><tbody id="riwayat"></tbody></table></div>
+  </div>
+</div>
+<script type="text/javascript" src="js/app.js"></script>
+<script type="text/javascript" src="js/profil.js"></script>
+</body>
+</html>
